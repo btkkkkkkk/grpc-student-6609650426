@@ -6,6 +6,8 @@ option go_package = "./studentpb";
 
 service StudentService {
   rpc GetStudent (StudentRequest) returns (StudentResponse);
+  // [Task 1] เพิ่ม ListStudents RPC
+  rpc ListStudents (Empty) returns (StudentListResponse);
 }
 
 message StudentRequest {
@@ -17,4 +19,13 @@ message StudentResponse {
   string name = 2;
   string major = 3;
   string email = 4;
+  // [Task 2] เพิ่มฟิลด์ phone
+  string phone = 5; 
+}
+
+// [Task 1] เพิ่ม message สำหรับ ListStudents
+message Empty {}
+
+message StudentListResponse {
+  repeated StudentResponse student = 1;
 }
